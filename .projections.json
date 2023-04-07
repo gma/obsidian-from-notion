@@ -1,0 +1,10 @@
+{
+  "ofn/*.py": {
+    "type": "python",
+    "alternate": "tests/{dirname}/test_{basename}.py"
+  },
+  "tests/**/test_*.py": {
+    "type": "test",
+    "alternate": "ofn/{}.py"
+  }
+}
