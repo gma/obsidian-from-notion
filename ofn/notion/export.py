@@ -1,6 +1,9 @@
 import os
+
 from pathlib import Path
 from typing import Generator
+
+from .page import Page
 
 
 class Export:
@@ -10,4 +13,9 @@ class Export:
     def files(self) -> Generator[Path, None, None]:
         for directory, _, files in os.walk(self.path):
             for file in files:
-                yield Path(directory) / file
+                if Path(file).suffix == '.md':
+                    yield Path(directory) / file
+
+    def pages(self) -> Generator[Page, None, None]:
+        for file in self.files():
+            yield Page(file)
