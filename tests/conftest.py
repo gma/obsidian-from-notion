@@ -5,7 +5,9 @@ import pytest
 from .context import notion
 
 
+export_root = (pathlib.Path(__file__) / '..' / 'fixtures' / 'export').resolve()
+
+
 @pytest.fixture
 def export() -> notion.Export:
-    path = (pathlib.Path(__file__) / '..' / 'fixtures' / 'export').resolve()
-    return notion.Export(path)
+    return notion.Export(export_root)
