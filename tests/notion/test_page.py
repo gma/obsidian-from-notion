@@ -24,3 +24,7 @@ def test_metadata_returned_for_database_pages(
     metadata = database_record.metadata
 
     assert metadata == database.record_for_page(database_record.title)
+
+
+def test_metadata_not_included_in_body(database_record: notion.Page) -> None:
+    assert database_record.body == 'Body of record 1'

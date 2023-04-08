@@ -1,4 +1,5 @@
 import functools
+import io
 
 from pathlib import Path
 
@@ -27,15 +28,26 @@ class Page:
     @functools.lru_cache(maxsize=1024)
     def _load(self) -> tuple[str, dict, str]:
         with self.path.open() as f:
-            title = f.readline().lstrip('# ').rstrip()
-            f.readline()
-            body = f.read()
-        metadata = self._load_metadata(title)
+            title = self._read_title(f)
+            metadata = self._load_metadata_from_database(title)
+            body = self._read_body(metadata, f)
         return (title, metadata, body)
 
-    def _load_metadata(self, title: str) -> dict:
+    def _load_metadata_from_database(self, title: str) -> dict:
         db_path = self.path.parent.with_suffix('.csv')
         if db_path.exists():
             db = database.Database(db_path)
             return db.record_for_page(title)
         return {}
+
+    def _read_title(self, file: io.TextIOBase) -> str:
+        title_line = file.readline()
+        file.readline()
+        return title_line.lstrip('# ').rstrip()
+
+    def _read_body(self, metadata: dict, file: io.TextIOBase) -> str:
+        if metadata:
+            line = file.readline()
+            while line.strip() != '':
+                line = file.readline()
+        return file.read()
