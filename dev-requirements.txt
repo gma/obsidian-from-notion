@@ -40,5 +40,7 @@ pytest==7.2.2
     # via -r dev-requirements.in
 tomli==2.0.1
     # via black
+types-pyyaml==6.0.12.9
+    # via -r dev-requirements.in
 typing-extensions==4.5.0
     # via mypy

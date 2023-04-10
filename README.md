@@ -28,7 +28,7 @@ pip install pip-tools
 Now we can use it to install the required packages:
 
 ```sh
-pip-sync dev-requirements.txt
+pip-sync requirements.txt dev-requirements.txt
 ```
 
 We're using the following tools: [blue] (a code formatter); [mypy] (the type checker); and [pytest] (the test runner).
