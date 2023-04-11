@@ -7,10 +7,10 @@ def test_iterate_over_files_in_export(export: notion.Export) -> None:
     assert page_path.exists()
 
 
-def test_only_iterates_over_markdown_files(export: notion.Export) -> None:
+def test_iterates_over_all_page_files(export: notion.Export) -> None:
     files = export.files()
 
-    assert all(file.suffix == '.md' for file in files)
+    assert all(file.suffix in ('.csv', '.md') for file in files)
 
 
 def test_returns_page_for_markdown_file(export: notion.Export) -> None:

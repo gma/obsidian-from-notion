@@ -13,7 +13,7 @@ class Export:
     def files(self) -> Generator[Path, None, None]:
         for directory, _, files in os.walk(self.path):
             for file in files:
-                if Path(file).suffix == '.md':
+                if Path(file).suffix in ('.csv', '.md'):
                     yield Path(directory) / file
 
     def pages(self) -> Generator[Page, None, None]:
