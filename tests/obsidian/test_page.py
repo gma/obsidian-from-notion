@@ -12,3 +12,9 @@ def test_converts_metadata_to_yaml_at_top_of_file() -> None:
     frontmatter = '---\nkey: value\n---'
 
     assert str(page) == '\n\n'.join((frontmatter, '# Title', 'The body'))
+
+
+def test_generates_basename_from_title() -> None:
+    page = obsidian.Page('Title', {}, 'The body')
+
+    assert page.basename == 'Title.md'

@@ -10,6 +10,10 @@ class Page:
     metadata: dict
     body: str
 
+    @property
+    def basename(self) -> str:
+        return self.title + '.md'
+
     def __str__(self) -> str:
         blocks = [f'# {self.title}', self.body]
         if self.metadata:
