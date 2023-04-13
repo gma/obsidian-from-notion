@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from . import PageReader
 from .database import Database
 from .export import Export
 from .page import Page
@@ -8,7 +9,7 @@ from .page import Page
 class HierarchyNode:
     """Calculates paths of exported files relative to root"""
 
-    def __init__(self, export: Export, page: Page | Database) -> None:
+    def __init__(self, export: Export, page: PageReader) -> None:
         self.export = export
         self.page = page
 

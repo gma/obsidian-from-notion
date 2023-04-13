@@ -6,6 +6,12 @@ import pathlib
 class Database:
     def __init__(self, path: pathlib.Path) -> None:
         self.path = path
+        self.metadata: dict = {}
+        self.body = None
+
+    @property
+    def title(self) -> str:
+        return self.path.stem.rsplit(' ', 1)[0]
 
     def record_for_page(self, title: str) -> dict:
         self._load()

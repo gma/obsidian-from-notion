@@ -11,3 +11,7 @@ def test_record_retrieved_for_page(database: notion.Database) -> None:
     }
 
     assert database.record_for_page('Record 1') == expected
+
+
+def test_title_removes_notion_id(database: notion.Database) -> None:
+    assert database.title == 'Database 2'

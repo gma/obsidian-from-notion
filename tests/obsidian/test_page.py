@@ -18,3 +18,23 @@ def test_generates_basename_from_title() -> None:
     page = obsidian.Page('Title', {}, 'The body')
 
     assert page.basename == 'Title.md'
+
+
+def test_save_creates_dir_and_file(vault: obsidian.Vault) -> None:
+    page = obsidian.Page('Title', {}, 'Body')
+    filename = vault.path / 'path/to/Page.md'
+
+    page.save(filename)
+
+    assert filename.exists(), 'page not saved'
+
+
+def test_save_only_creates_dir_for_database(vault: obsidian.Vault) -> None:
+    database_body = None
+    page = obsidian.Page('Title', {}, database_body)
+    filename = vault.path / 'path/to/Page.md'
+
+    page.save(filename)
+
+    assert not filename.exists(), 'database page should not be saved'
+    assert filename.parent.exists(), 'database directory not created'

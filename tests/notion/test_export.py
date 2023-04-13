@@ -14,6 +14,16 @@ def test_iterates_over_all_page_files(export: notion.Export) -> None:
 
 
 def test_returns_page_for_markdown_file(export: notion.Export) -> None:
-    page = next(export.pages())
+    file = next(f for f in export.files() if f.suffix == '.md')
 
-    assert isinstance(page, notion.Page)
+    reader = export.page_reader(file)
+
+    assert isinstance(reader, notion.Page)
+
+
+def test_returns_database_for_csv_file(export: notion.Export) -> None:
+    file = next(f for f in export.files() if f.suffix == '.csv')
+
+    reader = export.page_reader(file)
+
+    assert isinstance(reader, notion.Database)

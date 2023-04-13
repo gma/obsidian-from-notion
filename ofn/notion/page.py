@@ -12,26 +12,25 @@ class Page:
 
     @property
     def title(self) -> str:
-        title, _, _ = self._load()
-        return title
+        return self.path.stem.rsplit(' ', 1)[0]
 
     @property
     def metadata(self) -> dict:
-        _, metadata, _ = self._load()
+        metadata, _ = self._load()
         return metadata
 
     @property
     def body(self) -> str:
-        _, _, body = self._load()
+        _, body = self._load()
         return body
 
     @functools.lru_cache(maxsize=1024)
-    def _load(self) -> tuple[str, dict, str]:
+    def _load(self) -> tuple[dict, str]:
         with self.path.open() as f:
-            title = self._read_title(f)
-            metadata = self._load_metadata_from_database(title)
+            self._skip_heading(f)
+            metadata = self._load_metadata_from_database(self.title)
             body = self._read_body(metadata, f)
-        return (title, metadata, body)
+        return (metadata, body)
 
     def _load_metadata_from_database(self, title: str) -> dict:
         db_path = self.path.parent.with_suffix('.csv')
@@ -40,10 +39,9 @@ class Page:
             return db.record_for_page(title)
         return {}
 
-    def _read_title(self, file: io.TextIOBase) -> str:
-        title_line = file.readline()
+    def _skip_heading(self, file: io.TextIOBase) -> None:
         file.readline()
-        return title_line.lstrip('# ').rstrip()
+        file.readline()
 
     def _read_body(self, metadata: dict, file: io.TextIOBase) -> str:
         if metadata:
