@@ -34,3 +34,11 @@ class TestPathMap:
         vault_path = path_map.vault_path(level2, obsidian_page.basename)
 
         assert vault_path == Path(level1.title) / obsidian_page.basename
+
+
+def test_import_page(export: notion.Export, vault: obsidian.Vault) -> None:
+    conversion = convert.Conversion(vault)
+
+    conversion.migrate_from_notion(export)
+
+    assert (vault.path / 'Page 1.md').exists(), 'top level page not imported'

@@ -3,6 +3,7 @@ import pathlib
 import pytest
 
 from .context import notion
+from .context import obsidian
 
 
 def dir_for(path: pathlib.Path) -> pathlib.Path:
@@ -33,3 +34,8 @@ def level1() -> notion.Page:
 @pytest.fixture
 def level2() -> notion.Page:
     return notion.Page(level2_md)
+
+
+@pytest.fixture
+def vault(tmp_path: pathlib.Path) -> obsidian.Vault:
+    return obsidian.Vault(tmp_path)
