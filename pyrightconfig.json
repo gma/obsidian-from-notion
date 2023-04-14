@@ -1,4 +1,5 @@
 {
+  "reportIncompatibleMethodOverride": "error",
   "typeCheckingMode": "on",
   "venv": ".venv",
   "venvPath": "."
