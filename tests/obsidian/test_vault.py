@@ -11,10 +11,10 @@ def test_vault_knows_its_path() -> None:
     assert vault.path == path
 
 
-def test_vault_saves_page(vault: obsidian.Vault) -> None:
-    page = obsidian.Page('Title', {}, 'Body')
-    path_within_vault = Path('path/to/Page.md')
+def test_vault_saves_note(vault: obsidian.Vault) -> None:
+    note = obsidian.Note('Title', {}, 'Body')
+    path_within_vault = Path('path/to/Note.md')
 
-    vault.add_page(page, path_within_vault)
+    vault.add_note(note, path_within_vault)
 
-    assert (vault.path / path_within_vault).exists(), 'page not saved'
+    assert (vault.path / path_within_vault).exists(), 'note not saved'

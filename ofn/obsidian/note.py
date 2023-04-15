@@ -7,7 +7,7 @@ import yaml
 
 
 @dataclasses.dataclass
-class Page:
+class Note:
     title: str
     metadata: dict
     body: str | None

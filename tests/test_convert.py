@@ -16,11 +16,11 @@ class TestPathMap:
     def test_vault_path_at_top_level(
         self, page: notion.Page, path_map: convert.PathMap
     ) -> None:
-        obsidian_page = obsidian.Page('Title', {}, 'Body')
+        note = obsidian.Note('Title', {}, 'Body')
 
-        vault_path = path_map.vault_path(page, obsidian_page.basename)
+        vault_path = path_map.vault_path(page, note.basename)
 
-        assert vault_path == Path(obsidian_page.basename)
+        assert vault_path == Path(note.basename)
 
     def test_vault_path_of_child_page(
         self,
@@ -28,12 +28,12 @@ class TestPathMap:
         level1: notion.Page,
         level2: notion.Page,
     ) -> None:
-        obsidian_page = obsidian.Page(level2.title, {}, 'Body')
+        note = obsidian.Note(level2.title, {}, 'Body')
 
         path_map.vault_path(level1, 'Level 1.md')
-        vault_path = path_map.vault_path(level2, obsidian_page.basename)
+        vault_path = path_map.vault_path(level2, note.basename)
 
-        assert vault_path == Path(level1.title) / obsidian_page.basename
+        assert vault_path == Path(level1.title) / note.basename
 
 
 def test_import_page(export: notion.Export, vault: obsidian.Vault) -> None:

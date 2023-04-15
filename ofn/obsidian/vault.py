@@ -1,11 +1,11 @@
 from pathlib import Path
 
-from .page import Page
+from .note import Note
 
 
 class Vault:
     def __init__(self, path: Path) -> None:
         self.path = path
 
-    def add_page(self, page: Page, path: Path) -> None:
-        page.save(self.path / path)
+    def add_note(self, note: Note, path: Path) -> None:
+        note.save(self.path / path)

@@ -1,2 +1,2 @@
-from .page import Page
+from .note import Note
 from .vault import Vault

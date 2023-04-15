@@ -27,10 +27,10 @@ class Conversion:
 
     def migrate_from_notion(self) -> None:
         path_map = PathMap(self.export)
-        for notion_page in self.export.pages():
-            obsidian_page = self.convert_page(notion_page)
-            path = path_map.vault_path(notion_page, obsidian_page.basename)
-            self.vault.add_page(obsidian_page, path)
+        for page in self.export.pages():
+            note = self.note_from_page(page)
+            path = path_map.vault_path(page, note.basename)
+            self.vault.add_note(note, path)
 
-    def convert_page(self, page: notion.PageReader) -> obsidian.Page:
-        return obsidian.Page(page.title, page.metadata, page.body)
+    def note_from_page(self, page: notion.PageReader) -> obsidian.Note:
+        return obsidian.Note(page.title, page.metadata, page.body)
