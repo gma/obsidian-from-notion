@@ -8,13 +8,13 @@ import yaml
 
 @dataclasses.dataclass
 class Note:
-    title: str
+    name: str
     metadata: dict
     body: str | None
 
     @property
     def basename(self) -> str:
-        return self.title + '.md'
+        return self.name + '.md'
 
     @property
     def is_exported_database(self) -> bool:
@@ -27,7 +27,7 @@ class Note:
                 f.write(str(self))
 
     def __str__(self) -> str:
-        sections = [f'# {self.title}']
+        sections = [f'# {self.name}']
         if self.metadata:
             sections.insert(0, self._front_matter())
         if self.body is not None:
