@@ -24,4 +24,3 @@ class PageReader(typing.Protocol):
 from .database import *
 from .page import *
 from .export import *
-from .hierarchy import *

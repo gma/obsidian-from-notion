@@ -28,3 +28,18 @@ class Export:
     def page_reader(self, file: Path) -> PageReader:
         reader_cls = self.__class__.readers[file.suffix]
         return reader_cls(file)
+
+    def relative_path(self, page: PageReader) -> Path:
+        """Return path of page relative to export directory"""
+        return page.path.relative_to(self.path)
+
+    def relative_path_to_parent(self, page: PageReader) -> Path:
+        """Return path of page's parent relative to root of export"""
+        parent_dir = page.path.parent
+        if parent_dir == self.path:
+            return Path('.')
+        for suffix in ('.md', '.csv'):
+            filename = parent_dir.with_suffix(suffix)
+            if filename.exists():
+                return filename.relative_to(self.path)
+        raise RuntimeError(f"parent of '{page.path}' not found")

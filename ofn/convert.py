@@ -9,13 +9,14 @@ class PathMap:
         self.paths: dict[Path, Path] = {}
 
     def vault_path(self, page: notion.PageReader, basename: str) -> Path:
-        node = notion.HierarchyNode(self.export, page)
-        self.paths[node.page_path] = self._parent_vault_dir(node) / basename
-        return self.paths[node.page_path]
+        page_path = self.export.relative_path(page)
+        self.paths[page_path] = self._parent_vault_dir(page) / basename
+        return self.paths[page_path]
 
-    def _parent_vault_dir(self, node: notion.HierarchyNode) -> Path:
-        if node.parent_path in self.paths:
-            return self.paths[node.parent_path].with_suffix('')
+    def _parent_vault_dir(self, page: notion.PageReader) -> Path:
+        parent_path = self.export.relative_path_to_parent(page)
+        if parent_path in self.paths:
+            return self.paths[parent_path].with_suffix('')
         return Path('.')
 
 

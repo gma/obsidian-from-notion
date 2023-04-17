@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from ..context import notion
 
 
@@ -27,3 +29,36 @@ def test_returns_database_for_csv_file(export: notion.Export) -> None:
     reader = export.page_reader(file)
 
     assert isinstance(reader, notion.Database)
+
+
+class TestPaths:
+    def test_path_to_gives_relative_path_to_reader(
+        self, export: notion.Export
+    ) -> None:
+        page = next(export.pages())
+
+        relative_path = export.relative_path(page)
+
+        assert not str(relative_path).startswith('/')
+
+    def test_path_to_parent_at_root(
+        self, export: notion.Export, page: notion.Page
+    ) -> None:
+        assert export.relative_path_to_parent(page) == Path('.')
+
+    def test_path_to_parent_of_child(
+        self, export: notion.Export, level1: notion.Page, level2: notion.Page
+    ) -> None:
+        parent_path = export.relative_path(level1)
+
+        assert export.relative_path_to_parent(level2) == parent_path
+
+    def test_parent_path_of_database_record(
+        self,
+        export: notion.Export,
+        database: notion.Page,
+        database_record: notion.Database,
+    ) -> None:
+        parent_path = export.relative_path(database)
+
+        assert export.relative_path_to_parent(database_record) == parent_path
