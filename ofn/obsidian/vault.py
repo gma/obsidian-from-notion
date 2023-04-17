@@ -1,6 +1,9 @@
 from pathlib import Path
 
-from .note import Note
+from . import Note
+
+
+__all__ = ['Vault']
 
 
 class Vault:

@@ -3,6 +3,9 @@ import functools
 import pathlib
 
 
+__all__ = ['Database']
+
+
 class Database:
     def __init__(self, path: pathlib.Path) -> None:
         self.path = path

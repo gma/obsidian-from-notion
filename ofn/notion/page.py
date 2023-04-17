@@ -6,6 +6,9 @@ from pathlib import Path
 from . import database
 
 
+__all__ = ['Page']
+
+
 class Page:
     def __init__(self, path: Path) -> None:
         self.path = path

@@ -1,7 +1,6 @@
 from pathlib import Path
 
-from . import notion
-from . import obsidian
+from . import notion, obsidian
 
 
 class PathMap:

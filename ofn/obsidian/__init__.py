@@ -1,2 +1,2 @@
-from .note import Note
-from .vault import Vault
+from .note import *
+from .vault import *

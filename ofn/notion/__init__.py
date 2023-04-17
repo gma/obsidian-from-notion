@@ -21,8 +21,7 @@ class PageReader(typing.Protocol):
         ...
 
 
-from .database import Database
-from .page import Page
-
-from .export import Export
-from .hierarchy import HierarchyNode
+from .database import *
+from .page import *
+from .export import *
+from .hierarchy import *

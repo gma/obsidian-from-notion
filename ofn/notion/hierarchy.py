@@ -1,7 +1,9 @@
 from pathlib import Path
 
-from . import PageReader
-from .export import Export
+from . import Export, PageReader
+
+
+__all__ = ['HierarchyNode']
 
 
 class HierarchyNode:

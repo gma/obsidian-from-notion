@@ -2,9 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from .context import convert
-from .context import notion
-from .context import obsidian
+from .context import convert, notion, obsidian
 
 
 @pytest.fixture

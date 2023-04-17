@@ -6,6 +6,9 @@ import sys
 import yaml
 
 
+__all__ = ['Note']
+
+
 @dataclasses.dataclass
 class Note:
     name: str
