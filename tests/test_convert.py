@@ -6,32 +6,33 @@ from .context import convert, notion, obsidian
 
 
 @pytest.fixture
-def path_map(export: notion.Export) -> convert.PathMap:
-    return convert.PathMap(export)
+def conversion(
+    export: notion.Export, vault: obsidian.Vault
+) -> convert.Conversion:
+    return convert.Conversion(export, vault)
 
 
-class TestPathMap:
-    def test_vault_path_at_top_level(
-        self, page: notion.Page, path_map: convert.PathMap
-    ) -> None:
-        note = obsidian.Note('Title', {}, 'Body')
+def test_vault_path_at_top_level(
+    conversion: convert.Conversion, page: notion.Page
+) -> None:
+    note = obsidian.Note('Title', {}, 'Body')
 
-        vault_path = path_map.vault_path(page, note.basename)
+    vault_path = conversion._vault_path(page, note.basename)
 
-        assert vault_path == Path(note.basename)
+    assert vault_path == Path(note.basename)
 
-    def test_vault_path_of_child_page(
-        self,
-        path_map: convert.PathMap,
-        level1: notion.Page,
-        level2: notion.Page,
-    ) -> None:
-        note = obsidian.Note(level2.title, {}, 'Body')
 
-        path_map.vault_path(level1, 'Level 1.md')
-        vault_path = path_map.vault_path(level2, note.basename)
+def test_vault_path_of_child_page(
+    conversion: convert.Conversion,
+    level1: notion.Page,
+    level2: notion.Page,
+) -> None:
+    note = obsidian.Note(level2.title, {}, 'Body')
 
-        assert vault_path == Path(level1.title) / note.basename
+    conversion._vault_path(level1, f'{level1.title}.md')
+    path = conversion._vault_path(level2, note.basename)
+
+    assert path == Path(level1.title) / note.basename
 
 
 def test_import_page(export: notion.Export, vault: obsidian.Vault) -> None:
