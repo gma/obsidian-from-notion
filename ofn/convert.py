@@ -6,10 +6,13 @@ from pathlib import Path
 from . import notion, obsidian
 
 
+PathMap = dict[Path, Path]
+
+
 class LinkFilter:
     markdown_link_pattern = re.compile(r'\[([^\]]+?)\]\(([^)]+?)\)')
 
-    def __init__(self, paths: dict[Path, Path], root: Path) -> None:
+    def __init__(self, paths: PathMap, root: Path) -> None:
         self.paths = paths
         self.root = root
 
@@ -40,32 +43,33 @@ class Conversion:
     def __init__(self, export: notion.Export, vault: obsidian.Vault) -> None:
         self.export = export
         self.vault = vault
-        self.paths: dict[Path, Path] = {}
 
-    def determine_filenames(self) -> dict[Path, Path]:
-        paths = {}
+    def determine_filenames(self) -> PathMap:
+        paths: PathMap = {}
         for page in self.export.pages():
             note = self.note_from_page(page)
-            vault_path = self._vault_path(page, note.basename)
-            paths[self.export.relative_path(page)] = vault_path
+            export_path = self.export.relative_path(page)
+            paths[export_path] = self._vault_path(page, note.basename, paths)
         return paths
 
     def migrate_from_notion(self) -> None:
-        for page in self.export.pages():
+        for page_path, note_path in self.determine_filenames().items():
+            page = self.export.page_reader(self.export.path / page_path)
             note = self.note_from_page(page)
-            self.vault.add_note(note, self._vault_path(page, note.basename))
+            self.vault.add_note(note, note_path)
 
     def note_from_page(self, page: notion.PageReader) -> obsidian.Note:
         return obsidian.Note(page.title, page.metadata, page.body)
 
-    def _vault_path(self, page: notion.PageReader, basename: str) -> Path:
-        export_path = self.export.relative_path(page)
-        path = self._parent_vault_dir(page) / basename
-        self.paths[export_path] = path
-        return path
+    def _vault_path(
+        self, page: notion.PageReader, basename: str, paths: PathMap
+    ) -> Path:
+        return self._parent_vault_dir(page, paths) / basename
 
-    def _parent_vault_dir(self, page: notion.PageReader) -> Path:
+    def _parent_vault_dir(
+        self, page: notion.PageReader, paths: PathMap
+    ) -> Path:
         parent_path = self.export.relative_path_to_parent(page)
-        if parent_path in self.paths:
-            return self.paths[parent_path].with_suffix('')
+        if parent_path in paths:
+            return paths[parent_path].with_suffix('')
         return Path('.')

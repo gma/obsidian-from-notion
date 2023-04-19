@@ -12,9 +12,9 @@ class TestLinkFilter:
         page: notion.Page,
         page2: notion.Page,
     ) -> None:
-        conversion.determine_filenames()
+        paths = conversion.determine_filenames()
         root = conversion.export.path
-        link_filter = convert.LinkFilter(conversion.paths, root)
+        link_filter = convert.LinkFilter(paths, root)
 
         text = link_filter.convert_internal_links(page.path, page.body)
 
@@ -26,9 +26,9 @@ class TestLinkFilter:
         page: notion.Page,
         database: notion.Database,
     ) -> None:
-        conversion.determine_filenames()
+        paths = conversion.determine_filenames()
         root = conversion.export.path
-        link_filter = convert.LinkFilter(conversion.paths, root)
+        link_filter = convert.LinkFilter(paths, root)
 
         text = link_filter.convert_internal_links(page.path, page.body)
 
@@ -40,9 +40,9 @@ class TestLinkFilter:
         level1: notion.Page,
         level2: notion.Page,
     ) -> None:
-        conversion.determine_filenames()
+        paths = conversion.determine_filenames()
         root = conversion.export.path
-        link_filter = convert.LinkFilter(conversion.paths, root)
+        link_filter = convert.LinkFilter(paths, root)
 
         text = link_filter.convert_internal_links(level2.path, level2.body)
 
@@ -54,9 +54,9 @@ class TestLinkFilter:
         level2: notion.Page,
         level3: notion.Page,
     ) -> None:
-        conversion.determine_filenames()
+        paths = conversion.determine_filenames()
         root = conversion.export.path
-        link_filter = convert.LinkFilter(conversion.paths, root)
+        link_filter = convert.LinkFilter(paths, root)
 
         text = link_filter.convert_internal_links(level2.path, level2.body)
 
@@ -71,38 +71,16 @@ def conversion(
 
 
 def test_determine_filenames_for_new_notes(
-    conversion: convert.Conversion, level1: notion.Page
+    conversion: convert.Conversion, level1: notion.Page, level2: notion.Page
 ) -> None:
-    notion_path = conversion.export.relative_path(level1)
+    export = conversion.export
 
     paths = conversion.determine_filenames()
 
-    note = obsidian.Note(level1.title, level1.metadata, level1.body)
-    obsidian_path = Path(note.basename)
-    assert paths[notion_path] == obsidian_path
-
-
-def test_vault_path_at_top_level(
-    conversion: convert.Conversion, page: notion.Page
-) -> None:
-    note = obsidian.Note('Title', {}, 'Body')
-
-    vault_path = conversion._vault_path(page, note.basename)
-
-    assert vault_path == Path(note.basename)
-
-
-def test_vault_path_of_child_page(
-    conversion: convert.Conversion,
-    level1: notion.Page,
-    level2: notion.Page,
-) -> None:
-    note = obsidian.Note(level2.title, {}, 'Body')
-
-    conversion._vault_path(level1, f'{level1.title}.md')
-    path = conversion._vault_path(level2, note.basename)
-
-    assert path == Path(level1.title) / note.basename
+    level1_path = Path(f'{level1.title}.md')
+    assert paths[export.relative_path(level1)] == level1_path
+    level2_path = Path(f'{level1.title}/{level2.title}.md')
+    assert paths[export.relative_path(level2)] == level2_path
 
 
 def test_import_page(export: notion.Export, vault: obsidian.Vault) -> None:
