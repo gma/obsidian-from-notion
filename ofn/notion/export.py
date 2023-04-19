@@ -15,14 +15,8 @@ class Export:
     def __init__(self, path: Path) -> None:
         self.path = path
 
-    def files(self) -> Generator[Path, None, None]:
-        for directory, _, files in os.walk(self.path):
-            for file in files:
-                if Path(file).suffix in ('.csv', '.md'):
-                    yield Path(directory) / file
-
     def pages(self) -> Generator[PageReader, None, None]:
-        for file in self.files():
+        for file in self._filenames():
             yield self.page_reader(file)
 
     def page_reader(self, file: Path) -> PageReader:
@@ -43,3 +37,9 @@ class Export:
             if filename.exists():
                 return filename.relative_to(self.path)
         raise RuntimeError(f"parent of '{page.path}' not found")
+
+    def _filenames(self) -> Generator[Path, None, None]:
+        for directory, _, files in os.walk(self.path):
+            for file in files:
+                if Path(file).suffix in ('.csv', '.md'):
+                    yield Path(directory) / file

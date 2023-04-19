@@ -3,32 +3,29 @@ from pathlib import Path
 from ..context import notion
 
 
-def test_iterate_over_files_in_export(export: notion.Export) -> None:
-    page_path = next(export.files())
+def test_iterate_over_pages_in_export(export: notion.Export) -> None:
+    page = next(export.pages())
 
-    assert page_path.exists()
+    assert isinstance(page, (notion.Page, notion.Database))
+    assert page.path.exists()
 
 
-def test_iterates_over_all_page_files(export: notion.Export) -> None:
-    files = export.files()
+def test_iterates_over_pages_and_databases(export: notion.Export) -> None:
+    pages = export.pages()
 
-    assert all(file.suffix in ('.csv', '.md') for file in files)
+    assert set(page.path.suffix for page in pages) == {'.csv', '.md'}
 
 
 def test_returns_page_for_markdown_file(export: notion.Export) -> None:
-    file = next(f for f in export.files() if f.suffix == '.md')
+    page = next(p for p in export.pages() if p.path.suffix == '.md')
 
-    reader = export.page_reader(file)
-
-    assert isinstance(reader, notion.Page)
+    assert isinstance(page, notion.Page)
 
 
 def test_returns_database_for_csv_file(export: notion.Export) -> None:
-    file = next(f for f in export.files() if f.suffix == '.csv')
+    database = next(db for db in export.pages() if db.path.suffix == '.csv')
 
-    reader = export.page_reader(file)
-
-    assert isinstance(reader, notion.Database)
+    assert isinstance(database, notion.Database)
 
 
 class TestPaths:
