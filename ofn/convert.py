@@ -45,6 +45,7 @@ class Conversion:
         self.vault = vault
 
     def determine_filenames(self) -> PathMap:
+        self.vault.find_existing_filenames()
         paths: PathMap = {}
         for page in self.export.pages():
             note = self.note_from_page(page)
@@ -64,7 +65,8 @@ class Conversion:
     def _vault_path(
         self, page: notion.PageReader, basename: str, paths: PathMap
     ) -> Path:
-        return self._parent_vault_dir(page, paths) / basename
+        path = self._parent_vault_dir(page, paths) / basename
+        return self.vault.unique_filename(path)
 
     def _parent_vault_dir(
         self, page: notion.PageReader, paths: PathMap

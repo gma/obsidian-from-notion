@@ -39,7 +39,8 @@ class Export:
         raise RuntimeError(f"parent of '{page.path}' not found")
 
     def _filenames(self) -> Generator[Path, None, None]:
-        for directory, _, files in os.walk(self.path):
+        for directory, subdirs, files in os.walk(self.path):
+            subdirs.sort()
             for file in files:
                 if Path(file).suffix in ('.csv', '.md'):
                     yield Path(directory) / file

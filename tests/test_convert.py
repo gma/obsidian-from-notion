@@ -83,6 +83,18 @@ def test_determine_filenames_for_new_notes(
     assert paths[export.relative_path(level2)] == level2_path
 
 
+def test_determine_filenames_when_existing_note_has_same_basename(
+    conversion: convert.Conversion, page: notion.Page
+) -> None:
+    export, vault = conversion.export, conversion.vault
+    with open(vault.path / f'{page.title}.md', 'w') as f:
+        f.write('Existing note')
+
+    paths = conversion.determine_filenames()
+
+    assert paths[export.relative_path(page)] == Path(page.title + ' (1).md')
+
+
 def test_import_page(export: notion.Export, vault: obsidian.Vault) -> None:
     conversion = convert.Conversion(export, vault)
 
