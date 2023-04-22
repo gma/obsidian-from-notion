@@ -10,7 +10,7 @@ PathMap = dict[Path, Path]
 
 
 class LinkFilter:
-    markdown_link_pattern = re.compile(r'\[([^\]]+?)\]\(([^)]+?)\)')
+    link_pattern = re.compile(r'\[(?P<text>[^\]]+?)\]\((?P<target>[^)]+?)\)')
 
     def __init__(self, paths: PathMap, root: Path) -> None:
         self.paths = paths
@@ -18,13 +18,12 @@ class LinkFilter:
 
     def convert_internal_links(self, page_path: Path, text: str) -> str:
         def to_wikilink(match: re.Match) -> str:
-            link_text = match.group(1)
-            link_target = match.group(2)
-            if self._internal_link(page_path, link_target):
-                return f'[[{link_text}]]'
+            link = match.groupdict()
+            if self._internal_link(page_path, link['target']):
+                return f"[[{link['text']}]]"
             return match.group(0)
 
-        return self.markdown_link_pattern.sub(to_wikilink, text)
+        return self.link_pattern.sub(to_wikilink, text)
 
     def _internal_link(self, page_path: Path, target: str) -> bool:
         filename = urllib.parse.unquote(target)
