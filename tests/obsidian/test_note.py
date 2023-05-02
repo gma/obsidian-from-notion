@@ -14,12 +14,6 @@ def test_converts_metadata_to_yaml_at_top_of_file() -> None:
     assert str(note) == '\n\n'.join((frontmatter, '# Title', 'The body'))
 
 
-def test_generates_basename_from_title() -> None:
-    note = obsidian.Note('Title', {}, 'The body')
-
-    assert note.basename == 'Title.md'
-
-
 def test_save_creates_dir_and_file(vault: obsidian.Vault) -> None:
     note = obsidian.Note('Title', {}, 'Body')
     filename = vault.path / 'path/to/Note.md'

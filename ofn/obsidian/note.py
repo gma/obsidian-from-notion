@@ -6,7 +6,11 @@ import sys
 import yaml
 
 
-__all__ = ['Note']
+__all__ = ['Note', 'basename_for_page']
+
+
+def basename_for_page(title: str) -> str:
+    return title + '.md'
 
 
 @dataclasses.dataclass
@@ -14,10 +18,6 @@ class Note:
     name: str
     metadata: dict
     body: str | None
-
-    @property
-    def basename(self) -> str:
-        return self.name + '.md'
 
     @property
     def is_exported_database(self) -> bool:

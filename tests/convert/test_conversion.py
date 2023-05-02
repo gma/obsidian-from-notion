@@ -75,3 +75,13 @@ def test_import_database_record(
 
     expected_path = vault.path / prefix / 'Database 1' / 'Record 1.md'
     assert expected_path.exists(), 'database record not imported'
+
+
+def test_rewrites_internal_links(
+    conversion: convert.Conversion, page: notion.Page
+) -> None:
+    paths = conversion.determine_filenames()
+    note = conversion.note_from_page(page, paths)
+
+    assert note.body is not None
+    assert '[[Page 2]]' in note.body
