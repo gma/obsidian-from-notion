@@ -52,11 +52,11 @@ class Conversion:
             paths[export_path] = self._vault_path(page, note.basename, paths)
         return paths
 
-    def migrate_from_notion(self) -> None:
+    def migrate_from_notion(self, prefix: Path) -> None:
         for page_path, note_path in self.determine_filenames().items():
             page = self.export.page_reader(self.export.path / page_path)
             note = self.note_from_page(page)
-            self.vault.add_note(note, note_path)
+            self.vault.add_note(note, prefix / note_path)
 
     def note_from_page(self, page: notion.PageReader) -> obsidian.Note:
         return obsidian.Note(page.title, page.metadata, page.body)

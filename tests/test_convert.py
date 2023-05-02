@@ -97,20 +97,23 @@ def test_determine_filenames_when_existing_note_has_same_basename(
 
 def test_import_page(export: notion.Export, vault: obsidian.Vault) -> None:
     conversion = convert.Conversion(export, vault)
+    prefix = Path('Imported')
 
-    conversion.migrate_from_notion()
+    conversion.migrate_from_notion(prefix)
 
-    assert (vault.path / 'Page 1.md').exists(), 'top level page not imported'
+    expected_path = vault.path / prefix / 'Page 1.md'
+    assert expected_path.exists(), 'top level page not imported'
 
 
 def test_import_child_page(
     export: notion.Export, vault: obsidian.Vault
 ) -> None:
     conversion = convert.Conversion(export, vault)
+    prefix = Path('Imported')
 
-    conversion.migrate_from_notion()
+    conversion.migrate_from_notion(prefix)
 
-    expected_path = vault.path / 'Level 1' / 'Level 2.md'
+    expected_path = vault.path / prefix / 'Level 1' / 'Level 2.md'
     assert expected_path.exists(), 'child page not imported'
 
 
@@ -118,10 +121,11 @@ def test_import_database_directory(
     export: notion.Export, vault: obsidian.Vault
 ) -> None:
     conversion = convert.Conversion(export, vault)
+    prefix = Path('Imported')
 
-    conversion.migrate_from_notion()
+    conversion.migrate_from_notion(prefix)
 
-    dir_path = vault.path / 'Database 1'
+    dir_path = vault.path / prefix / 'Database 1'
     assert dir_path.exists(), 'database directory not created'
     file_path = dir_path.with_suffix('.md')
     assert not file_path.exists(), "shouldn't create file for database"
@@ -131,8 +135,9 @@ def test_import_database_record(
     export: notion.Export, vault: obsidian.Vault
 ) -> None:
     conversion = convert.Conversion(export, vault)
+    prefix = Path('Imported')
 
-    conversion.migrate_from_notion()
+    conversion.migrate_from_notion(prefix)
 
-    expected_path = vault.path / 'Database 1' / 'Record 1.md'
+    expected_path = vault.path / prefix / 'Database 1' / 'Record 1.md'
     assert expected_path.exists(), 'database record not imported'
