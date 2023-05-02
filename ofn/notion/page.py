@@ -11,6 +11,7 @@ __all__ = ['Page']
 
 class Page:
     def __init__(self, path: Path) -> None:
+        assert path.exists(), f'page not found: {path}'
         self.path = path
 
     @property
