@@ -32,10 +32,8 @@ class Conversion:
         self, page: notion.PageReader, paths: PathMap
     ) -> obsidian.Note:
         filter = LinkFilter(paths, self.export.path)
-        note_body = page.body
-        if page.body is not None:
-            note_body = filter.convert_internal_links(page.path, page.body)
-        return obsidian.Note(page.title, page.metadata, note_body)
+        page = filter.call(page)
+        return obsidian.Note(page.title, page.metadata, page.body)
 
     def _vault_path(
         self, page: notion.PageReader, title: str, paths: PathMap
