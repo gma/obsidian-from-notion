@@ -1,4 +1,4 @@
 ﻿Name,In Other DB,Date,Text,Select,Multi-select
 Record 1,../Database%201%2079a86fc9f2854192989251cab55b0d05/Record%201%207ca9c60c93734e1fa1a66d5826a81703.csv,"April 6, 2023",Text for record 1,Option 1,Option 1
 Record 2,"../Database%201%2079a86fc9f2854192989251cab55b0d05/Record%201%207ca9c60c93734e1fa1a66d5826a81703.csv, ../Database%201%2079a86fc9f2854192989251cab55b0d05/Record%202%20366dabeed2764f8583b39407da930b01.csv","April 6, 2023 12:00 AM",Text for record 2,Option 2,Option 2
-Record 3,,"April 6, 2023 12:00 AM → April 12, 2023 12:00 AM",Text for record 3,,"Option 1, Option 2"
+Record 3,,"April 6, 2023 12:00 AM → April 12, 2023 12:00 AM","Text for record 3, with comma",,"Option 1, Option 2"
