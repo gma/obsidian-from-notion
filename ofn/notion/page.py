@@ -3,8 +3,6 @@ import io
 
 from pathlib import Path
 
-from . import database
-
 
 __all__ = ['Page']
 
@@ -28,28 +26,29 @@ class Page:
         _, body = self._load()
         return body
 
+    def _in_database(self) -> bool:
+        return self.path.parent.with_suffix('.csv').exists()
+
     @functools.lru_cache(maxsize=1024)
     def _load(self) -> tuple[dict, str]:
         with self.path.open() as f:
             self._skip_heading(f)
-            metadata = self._load_metadata_from_database(self.title)
-            body = self._read_body(metadata, f)
+            metadata = self._read_metadata(f) if self._in_database() else {}
+            body = f.read()
         return (metadata, body)
-
-    def _load_metadata_from_database(self, title: str) -> dict:
-        db_path = self.path.parent.with_suffix('.csv')
-        if db_path.exists():
-            db = database.Database(db_path)
-            return db.record_for_page(title)
-        return {}
 
     def _skip_heading(self, file: io.TextIOBase) -> None:
         file.readline()
         file.readline()
 
-    def _read_body(self, metadata: dict, file: io.TextIOBase) -> str:
-        if metadata:
+    def _read_metadata(self, file: io.TextIOBase) -> dict:
+        metadata: dict = {}
+        while True:
             line = file.readline()
-            while line.strip() != '':
-                line = file.readline()
-        return file.read()
+            try:
+                key, value = line.rstrip().split(': ', 1)
+            except ValueError:
+                break
+            else:
+                metadata[key] = value
+        return metadata

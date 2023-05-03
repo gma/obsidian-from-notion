@@ -17,7 +17,7 @@ level1_md = export_root / 'Level 1 5c6f5372c5bc4be5a18970a62067d4ff.md'
 level2_md = dir_for(level1_md) / 'Level 2 929190a747eb476884d11bb2982fa294.md'
 level3_md = dir_for(level2_md) / 'Level 3 8537bb486f7a467da4238eded948d068.md'
 db_csv = dir_for(page_md) / 'Database 2 b1ac5bfe257f4987ad375533e669863e.csv'
-record1_md = dir_for(db_csv) / 'Record 1 946a3b487e9a43219b9bf3b65d37bc43.md'
+db2_row1_md = dir_for(db_csv) / 'Record 1 946a3b487e9a43219b9bf3b65d37bc43.md'
 
 
 @pytest.fixture
@@ -56,8 +56,8 @@ def database() -> notion.Database:
 
 
 @pytest.fixture
-def database_record() -> notion.Page:
-    return notion.Page(record1_md)
+def db2_row1() -> notion.Page:
+    return notion.Page(db2_row1_md)
 
 
 @pytest.fixture
