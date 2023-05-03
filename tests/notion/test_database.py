@@ -1,5 +1,5 @@
 from ..context import notion
 
 
-def test_title_removes_notion_id(database: notion.Database) -> None:
-    assert database.title == 'Database 2'
+def test_title_removes_notion_id(db2: notion.Database) -> None:
+    assert db2.title == 'Database 2'

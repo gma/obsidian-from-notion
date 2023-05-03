@@ -53,9 +53,9 @@ class TestPaths:
     def test_parent_path_of_database_record(
         self,
         export: notion.Export,
-        database: notion.Page,
+        db2: notion.Page,
         db2_row1: notion.Database,
     ) -> None:
-        parent_path = export.relative_path(database)
+        parent_path = export.relative_path(db2)
 
         assert export.relative_path_to_parent(db2_row1) == parent_path

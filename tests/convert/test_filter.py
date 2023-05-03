@@ -11,6 +11,17 @@ def link_filter(conversion: convert.Conversion) -> convert.LinkFilter:
 
 
 class TestLinkFilter:
+    @pytest.mark.skip
+    def test_convert_internal_links_in_metadata(
+        self,
+        link_filter: convert.LinkFilter,
+        db1_row1: notion.Page,
+        db2_row1: notion.Page,
+    ) -> None:
+        metadata = link_filter.convert_links_in_metadata(db2_row1)
+
+        assert metadata['In Other DB'] == f'[[{db1_row1.title}]]'
+
     def test_convert_internal_links_in_body(
         self,
         link_filter: convert.LinkFilter,
@@ -25,11 +36,11 @@ class TestLinkFilter:
         self,
         link_filter: convert.LinkFilter,
         page: notion.Page,
-        database: notion.Database,
+        db2: notion.Database,
     ) -> None:
         text = link_filter.convert_links_in_body(page)
 
-        assert f'[[{database.title}]]' in text
+        assert f'[[{db2.title}]]' in text
 
     def test_convert_relative_links_via_parent_directory(
         self,
