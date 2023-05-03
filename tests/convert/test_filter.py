@@ -11,23 +11,23 @@ def link_filter(conversion: convert.Conversion) -> convert.LinkFilter:
 
 
 class TestLinkFilter:
-    def test_convert_internal_links(
+    def test_convert_internal_links_in_body(
         self,
         link_filter: convert.LinkFilter,
         page: notion.Page,
         page2: notion.Page,
     ) -> None:
-        text = link_filter.convert_internal_links(page.path, page.body)
+        text = link_filter.convert_links_in_body(page)
 
         assert f'Page 1 links to [[{page2.title}]].' in text
 
-    def test_convert_internal_links_to_databases(
+    def test_convert_internal_links_to_databases_in_body(
         self,
         link_filter: convert.LinkFilter,
         page: notion.Page,
         database: notion.Database,
     ) -> None:
-        text = link_filter.convert_internal_links(page.path, page.body)
+        text = link_filter.convert_links_in_body(page)
 
         assert f'[[{database.title}]]' in text
 
@@ -37,7 +37,7 @@ class TestLinkFilter:
         level1: notion.Page,
         level2: notion.Page,
     ) -> None:
-        text = link_filter.convert_internal_links(level2.path, level2.body)
+        text = link_filter.convert_links_in_body(level2)
 
         assert f'[[{level1.title}]]' in text
 
@@ -47,6 +47,7 @@ class TestLinkFilter:
         level2: notion.Page,
         level3: notion.Page,
     ) -> None:
-        text = link_filter.convert_internal_links(level2.path, level2.body)
+
+        text = link_filter.convert_links_in_body(level2)
 
         assert f'[[{level3.title}]]' in text

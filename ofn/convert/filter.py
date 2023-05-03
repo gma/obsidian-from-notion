@@ -40,20 +40,19 @@ class LinkFilter:
         self.root = root
 
     def call(self, page: notion.PageReader) -> notion.PageReader:
-        if page.body is None:
-            body = None
-        else:
-            body = self.convert_internal_links(page.path, page.body)
+        body = None
+        if isinstance(page, notion.Page):
+            body = self.convert_links_in_body(page)
         return wrap(page, body=body)
 
-    def convert_internal_links(self, page_path: Path, text: str) -> str:
+    def convert_links_in_body(self, page: notion.Page) -> str:
         def to_wikilink(match: re.Match) -> str:
             link = match.groupdict()
-            if self._internal_link(page_path, link['target']):
+            if self._internal_link(page.path, link['target']):
                 return f"[[{link['text']}]]"
             return match.group(0)
 
-        return self.link_pattern.sub(to_wikilink, text)
+        return self.link_pattern.sub(to_wikilink, page.body)
 
     def _internal_link(self, page_path: Path, quoted_target: str) -> bool:
         target = urllib.parse.unquote(quoted_target)
