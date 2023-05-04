@@ -4,4 +4,4 @@ set -e
 
 blue --check .
 mypy .
-pytest "$@"
+pytest -v "$@"
