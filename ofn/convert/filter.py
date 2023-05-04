@@ -28,11 +28,8 @@ class LinkFilter:
     def _internal_link(self, page_path: Path, target: str) -> bool:
         filename = urllib.parse.unquote(target)
         path = self._path_relative_to_root(page_path, filename)
-        return path in self.paths or self._database_exists_at_path(path)
+        return path in self.paths
 
     def _path_relative_to_root(self, page_path: Path, target: str) -> Path:
         absolute_target_path = (page_path.parent / target).resolve()
         return absolute_target_path.relative_to(self.root.absolute())
-
-    def _database_exists_at_path(self, path: Path) -> bool:
-        return path.with_suffix('.csv') in self.paths

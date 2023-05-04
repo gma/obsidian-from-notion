@@ -15,7 +15,7 @@ class Conversion:
 
     def determine_filenames(self) -> PathMap:
         self.vault.find_existing_filenames()
-        paths: PathMap = {}
+        paths: PathMap = PathMap()
         for page in self.export.pages():
             export_path = self.export.relative_path(page)
             paths[export_path] = self._vault_path(page, page.title, paths)
