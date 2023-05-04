@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from .. import notion, obsidian
-from . import LinkFilter
+from . import BodyLinkFilter, MetadataLinkFilter
 from . import PathMap
 
 
@@ -9,6 +9,11 @@ __all__ = ['Conversion']
 
 
 class Conversion:
+    filters = (
+        BodyLinkFilter,
+        MetadataLinkFilter,
+    )
+
     def __init__(self, export: notion.Export, vault: obsidian.Vault) -> None:
         self.export = export
         self.vault = vault
@@ -31,8 +36,9 @@ class Conversion:
     def note_from_page(
         self, page: notion.PageReader, paths: PathMap
     ) -> obsidian.Note:
-        filter = LinkFilter(paths, self.export.path)
-        page = filter.call(page)
+        for cls in self.filters:
+            filter = cls(paths, self.export.path)
+            page = filter(page)
         return obsidian.Note(page.title, page.metadata, page.body)
 
     def _vault_path(
