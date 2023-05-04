@@ -55,11 +55,10 @@ class LinkFilter:
 
         return self.link_pattern.sub(to_wikilink, text)
 
-    def _internal_link(self, page_path: Path, target: str) -> bool:
-        filename = urllib.parse.unquote(target)
-        path = self._path_relative_to_root(page_path, filename)
+    def _internal_link(self, page_path: Path, quoted_target: str) -> bool:
+        target = urllib.parse.unquote(quoted_target)
+        path = self._relative_to_root(page_path.parent / target)
         return path in self.paths
 
-    def _path_relative_to_root(self, page_path: Path, target: str) -> Path:
-        absolute_target_path = (page_path.parent / target).resolve()
-        return absolute_target_path.relative_to(self.root.absolute())
+    def _relative_to_root(self, path: Path) -> Path:
+        return path.resolve().relative_to(self.root.absolute())
