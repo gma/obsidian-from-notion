@@ -48,16 +48,17 @@ class LinkFilter:
     def convert_links_in_body(self, page: notion.Page) -> str:
         def to_wikilink(match: re.Match) -> str:
             link = match.groupdict()
-            if self._internal_link(page.path, link['target']):
-                return f"[[{link['text']}]]"
+            linked_path = self._target_path(page.path, link['target'])
+            if linked_path in self.paths:
+                note_name = self.paths[linked_path].stem
+                return f'[[{note_name}]]'
             return match.group(0)
 
         return self.link_pattern.sub(to_wikilink, page.body)
 
-    def _internal_link(self, page_path: Path, quoted_target: str) -> bool:
+    def _target_path(self, page_path: Path, quoted_target: str) -> Path:
         target = urllib.parse.unquote(quoted_target)
-        path = self._relative_to_root(page_path.parent / target)
-        return path in self.paths
+        return self._relative_to_root(page_path.parent / target)
 
     def _relative_to_root(self, path: Path) -> Path:
         return path.resolve().relative_to(self.root.absolute())
