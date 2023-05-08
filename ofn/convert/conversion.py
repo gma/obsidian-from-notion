@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from .. import notion, obsidian
-from . import BodyLinkFilter, MetadataLinkFilter
+from . import BodyLinkFilter, DateTimeFilter, MetadataLinkFilter
 from . import PathMap
 
 
@@ -11,6 +11,7 @@ __all__ = ['Conversion']
 class Conversion:
     filters = (
         BodyLinkFilter,
+        DateTimeFilter,
         MetadataLinkFilter,
     )
 

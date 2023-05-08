@@ -22,6 +22,7 @@ db1_row2_md = dir_for(db1_csv) / 'Record 2 366dabeed2764f8583b39407da930b01.md'
 db2_csv = dir_for(page_md) / 'Database 2 b1ac5bfe257f4987ad375533e669863e.csv'
 db2_row1_md = dir_for(db2_csv) / 'Record 1 946a3b487e9a43219b9bf3b65d37bc43.md'
 db2_row2_md = dir_for(db2_csv) / 'Record 2 9adeebb79f0c465192fe2cb027f754dd.md'
+db2_row3_md = dir_for(db2_csv) / 'Record 3 c00f3cbeac6840628121485bf9f5960b.md'
 
 
 @pytest.fixture
@@ -77,6 +78,11 @@ def db2_row1() -> notion.Page:
 @pytest.fixture
 def db2_row2() -> notion.Page:
     return notion.Page(db2_row2_md)
+
+
+@pytest.fixture
+def db2_row3() -> notion.Page:
+    return notion.Page(db2_row3_md)
 
 
 @pytest.fixture

@@ -1,4 +1,5 @@
 import dataclasses
+import datetime
 import re
 import urllib.parse
 
@@ -8,7 +9,7 @@ from . import PathMap
 from .. import notion
 
 
-__all__ = ['LinkFilter', 'BodyLinkFilter', 'MetadataLinkFilter']
+__all__ = ['DateTimeFilter', 'Filter', 'BodyLinkFilter', 'MetadataLinkFilter']
 
 
 @dataclasses.dataclass(init=False)
@@ -113,6 +114,8 @@ class MetadataLinkFilter(LinkFilter):
         return self._wrap(page, metadata=self._convert(page))
 
     def _field_as_links(self, page_path: Path, field_value: str) -> list:
+        if not hasattr(field_value, 'split'):
+            raise InvalidLink
         return [
             self._rewrite_link(self._target_path(page_path, value))
             for value in field_value.split(', ')
@@ -126,4 +129,40 @@ class MetadataLinkFilter(LinkFilter):
                 metadata[key] = links[0] if len(links) == 1 else links
             except InvalidLink:
                 metadata[key] = field_value
+        return metadata
+
+
+class DateTimeFilter(Filter):
+    def __call__(self, page: notion.PageReader) -> notion.PageReader:
+        return self._wrap(page, metadata=self._convert(page))
+
+    def _as_iso_8601_date(self, field_value: str) -> str:
+        dt = datetime.datetime.strptime(field_value, '%B %d, %Y')
+        return dt.strftime('%Y-%m-%d')
+
+    def _as_iso_8601_time(self, field_value: str) -> str:
+        dt = datetime.datetime.strptime(field_value, '%B %d, %Y %H:%M %p')
+        return dt.isoformat()
+
+    def _try_as_date_or_time(self, value: str) -> str:
+        try:
+            return self._as_iso_8601_date(value)
+        except (TypeError, ValueError):
+            try:
+                return self._as_iso_8601_time(value)
+            except (TypeError, ValueError):
+                return value
+
+    def _convert(self, page: notion.PageReader) -> dict:
+        metadata: dict[str, str | dict] = {}
+        for key, field_value in page.metadata.items():
+            try:
+                _from, to = field_value.split(' → ', 1)
+            except (AttributeError, ValueError):
+                metadata[key] = self._try_as_date_or_time(field_value)
+            else:
+                metadata[key] = {
+                    'from': self._try_as_date_or_time(_from),
+                    'to': self._try_as_date_or_time(to),
+                }
         return metadata

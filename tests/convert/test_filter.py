@@ -99,3 +99,38 @@ class TestMetadataLinkFilter:
         modified = metadata_link_filter(db2_row1)
 
         assert modified.metadata['Date'] == 'April 6, 2023'
+
+
+@pytest.fixture
+def date_filter(conversion: convert.Conversion) -> convert.Filter:
+    return filter_fixture(conversion, convert.DateTimeFilter)
+
+
+class TestDateFilter:
+    def test_convert_date_to_iso_8601_format(
+        self,
+        date_filter: convert.DateTimeFilter,
+        db2_row1: notion.PageReader,
+    ) -> None:
+        modified = date_filter(db2_row1)
+
+        assert modified.metadata['Date'] == '2023-04-06'
+
+    def test_convert_date_and_time_to_iso_8601_format(
+        self,
+        date_filter: convert.DateTimeFilter,
+        db2_row2: notion.PageReader,
+    ) -> None:
+        modified = date_filter(db2_row2)
+
+        assert modified.metadata['Date'] == '2023-04-06T12:00:00'
+
+    def test_split_date_range_discarding_end_date(
+        self,
+        date_filter: convert.DateTimeFilter,
+        db2_row3: notion.PageReader,
+    ) -> None:
+        modified = date_filter(db2_row3)
+
+        assert modified.metadata['Date']['from'] == '2023-04-06T12:00:00'
+        assert modified.metadata['Date']['to'] == '2023-04-12T12:00:00'
