@@ -24,7 +24,7 @@ class Conversion:
         paths: PathMap = PathMap()
         for page in self.export.pages():
             export_path = self.export.relative_path(page)
-            paths[export_path] = self._vault_path(page, page.title, paths)
+            paths[export_path] = self._vault_path(page, paths)
         return paths
 
     def migrate_from_notion(self, prefix: Path) -> None:
@@ -42,10 +42,8 @@ class Conversion:
             page = filter(page)
         return obsidian.Note(page.title, page.metadata, page.body)
 
-    def _vault_path(
-        self, page: notion.PageReader, title: str, paths: PathMap
-    ) -> Path:
-        basename = obsidian.basename_for_page(title)
+    def _vault_path(self, page: notion.PageReader, paths: PathMap) -> Path:
+        basename = obsidian.basename_for_page(page.title)
         path = self._parent_vault_dir(page, paths) / basename
         return self.vault.unique_filename(path)
 
