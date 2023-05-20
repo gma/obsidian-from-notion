@@ -48,7 +48,7 @@ class Conversion:
         return self.vault.unique_filename(path)
 
     def _dir_in_vault(self, page: notion.PageReader, paths: PathMap) -> Path:
-        parent_path = self.export.relative_path_to_parent(page)
+        parent_path = self.export.relative_path_of_parent(page)
         if parent_path in paths:
             return paths[parent_path].with_suffix('')
         return Path('.')

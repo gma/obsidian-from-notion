@@ -41,14 +41,14 @@ class TestPaths:
     def test_path_to_parent_at_root(
         self, export: notion.Export, page: notion.Page
     ) -> None:
-        assert export.relative_path_to_parent(page) == Path('.')
+        assert export.relative_path_of_parent(page) == Path('.')
 
     def test_path_to_parent_of_child(
         self, export: notion.Export, level1: notion.Page, level2: notion.Page
     ) -> None:
         parent_path = export.relative_path(level1)
 
-        assert export.relative_path_to_parent(level2) == parent_path
+        assert export.relative_path_of_parent(level2) == parent_path
 
     def test_parent_path_of_database_record(
         self,
@@ -58,4 +58,4 @@ class TestPaths:
     ) -> None:
         parent_path = export.relative_path(db2)
 
-        assert export.relative_path_to_parent(db2_row1) == parent_path
+        assert export.relative_path_of_parent(db2_row1) == parent_path

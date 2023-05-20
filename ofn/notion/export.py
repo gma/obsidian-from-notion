@@ -27,7 +27,7 @@ class Export:
         """Return path of page relative to export directory"""
         return page.path.relative_to(self.path)
 
-    def relative_path_to_parent(self, page: PageReader) -> Path:
+    def relative_path_of_parent(self, page: PageReader) -> Path:
         """Return path of page's parent relative to root of export"""
         parent_dir = page.path.parent
         if parent_dir == self.path:
