@@ -19,10 +19,10 @@ class Note:
     def is_exported_database(self) -> bool:
         return self.body is None
 
-    def save(self, filename: pathlib.Path) -> None:
-        os.makedirs(filename.parent, exist_ok=True)
+    def save(self, path: pathlib.Path) -> None:
+        os.makedirs(path.parent, exist_ok=True)
         if not self.is_exported_database:
-            with open(filename, 'w') as f:
+            with open(path, 'w') as f:
                 f.write(str(self))
 
     def __str__(self) -> str:

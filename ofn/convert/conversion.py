@@ -31,11 +31,14 @@ class Conversion:
 
     def migrate_from_notion(self, prefix: Path) -> None:
         paths = self.determine_filenames()
-        for page_path, note_path in paths.items():
-            file = self.export.file_reader(self.export.path / page_path)
-            if isinstance(file, (notion.Page, notion.Database)):
-                note = self.note_from_page(file, paths)
-                self.vault.add_note(note, prefix / note_path)
+        for export_path, vault_path in paths.items():
+            reader = self.export.file_reader(self.export.path / export_path)
+            file: obsidian.File
+            if isinstance(reader, (notion.Page, notion.Database)):
+                file = self.note_from_page(reader, paths)
+            else:
+                file = obsidian.Attachment(reader.path)
+            self.vault.add_file(file, prefix / vault_path)
 
     def note_from_page(
         self, page: notion.PageReader, paths: PathMap

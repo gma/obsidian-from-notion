@@ -87,15 +87,17 @@ class LinkFilter(Filter):
 
     def _rewrite_link(self, target_path: Path) -> str:
         try:
-            note_path = self.paths[target_path]
+            path = self.paths[target_path]
         except KeyError:
             raise InvalidLink(target_path)
         else:
-            return f'[[{note_path.stem}]]'
+            if path.suffix == '.md':
+                return f'[[{path.stem}]]'
+            return f'![[{path.name}]]'
 
 
 class BodyLinkFilter(LinkFilter):
-    link_pattern = re.compile(r'\[(?P<text>[^\]]+?)\]\((?P<target>[^)]+?)\)')
+    link_pattern = re.compile(r'!?\[(?P<text>[^\]]+?)\]\((?P<target>[^)]+?)\)')
 
     def __call__(self, page: notion.PageReader) -> notion.PageReader:
         if isinstance(page, notion.Page):

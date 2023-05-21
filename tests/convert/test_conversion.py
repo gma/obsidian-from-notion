@@ -85,3 +85,14 @@ def test_rewrites_internal_links(
 
     assert note.body is not None
     assert '[[Page 2]]' in note.body
+
+
+def test_import_media_saves_file(
+    conversion: convert.Conversion, png_image: notion.MediaFile
+) -> None:
+    prefix = Path('Imported')
+
+    conversion.migrate_from_notion(prefix)
+
+    path = conversion.vault.path / prefix / 'Embeds' / png_image.basename
+    assert path.exists(), 'PNG image not imported'

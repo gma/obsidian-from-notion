@@ -2,7 +2,7 @@ import os
 
 from pathlib import Path
 
-from . import Note
+from . import File
 
 
 __all__ = ['Vault']
@@ -27,8 +27,8 @@ class Vault:
         self.existing_filenames.add(unique_path.name)
         return unique_path
 
-    def add_note(self, note: Note, path: Path) -> None:
-        note.save(self.path / path)
+    def add_file(self, file: File, path: Path) -> None:
+        file.save(self.path / path)
 
     def _path_with_suffix(self, path: Path, number: int) -> Path:
         basename = str(path.stem) + f' ({number})'

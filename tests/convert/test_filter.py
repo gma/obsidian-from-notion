@@ -44,6 +44,28 @@ class TestBodyLinkFilter:
         assert isinstance(modified.body, str)
         assert f'[[{db2.title}]]' in modified.body
 
+    def test_convert_link_to_image(
+        self,
+        body_link_filter: convert.BodyLinkFilter,
+        embeds: notion.Page,
+        png_image: notion.MediaFile,
+    ) -> None:
+        modified = body_link_filter(embeds)
+
+        assert isinstance(modified.body, str)
+        assert f'![[{png_image.basename}]]' in modified.body
+
+    def test_convert_link_to_embedded_pdf(
+        self,
+        body_link_filter: convert.BodyLinkFilter,
+        embeds: notion.Page,
+        pdf_file: notion.MediaFile,
+    ) -> None:
+        modified = body_link_filter(embeds)
+
+        assert isinstance(modified.body, str)
+        assert f'![[{pdf_file.basename}]]' in modified.body
+
     def test_convert_relative_links_via_parent_directory(
         self,
         body_link_filter: convert.BodyLinkFilter,

@@ -32,10 +32,10 @@ def test_find_names_of_existing_files(vault: obsidian.Vault) -> None:
     assert existing in vault.existing_filenames
 
 
-def test_add_note_creates_file(vault: obsidian.Vault) -> None:
+def test_adding_note_creates_file(vault: obsidian.Vault) -> None:
     note = obsidian.Note('Title', {}, 'Body')
     path_within_vault = Path('path/to/Note.md')
 
-    vault.add_note(note, path_within_vault)
+    vault.add_file(note, path_within_vault)
 
     assert (vault.path / path_within_vault).exists(), 'note not saved'
