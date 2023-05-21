@@ -1,7 +1,9 @@
 from pathlib import Path
 
 from .. import notion, obsidian
-from . import BodyLinkFilter, DateTimeFilter, MetadataLinkFilter
+from . import BodyLinkFilter
+from . import DateTimeFilter
+from . import MetadataLinkFilter
 from . import PathMap
 
 

@@ -1,4 +1,6 @@
-from . import convert, notion, obsidian
+from . import convert
+from . import notion
+from . import obsidian
 
 
 __all__ = ['convert', 'notion', 'obsidian']
