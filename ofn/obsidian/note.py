@@ -6,11 +6,7 @@ import sys
 import yaml
 
 
-__all__ = ['Note', 'basename_for_page']
-
-
-def basename_for_page(title: str) -> str:
-    return title + '.md'
+__all__ = ['Note']
 
 
 @dataclasses.dataclass

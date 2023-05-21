@@ -11,6 +11,10 @@ class PageReader(typing.Protocol):
         ...
 
     @property
+    def basename(self) -> str:
+        ...
+
+    @property
     def title(self) -> str:
         ...
 

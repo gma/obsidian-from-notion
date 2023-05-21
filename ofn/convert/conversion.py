@@ -45,8 +45,7 @@ class Conversion:
         return obsidian.Note(page.title, page.metadata, page.body)
 
     def _vault_path(self, page: notion.PageReader, paths: PathMap) -> Path:
-        basename = obsidian.basename_for_page(page.title)
-        path = self._dir_in_vault(page, paths) / basename
+        path = self._dir_in_vault(page, paths) / page.basename
         return self.vault.unique_filename(path)
 
     def _dir_in_vault(self, page: notion.PageReader, paths: PathMap) -> Path:

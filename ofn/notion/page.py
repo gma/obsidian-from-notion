@@ -13,6 +13,10 @@ class Page:
         self.path = path
 
     @property
+    def basename(self) -> str:
+        return self.title + '.md'
+
+    @property
     def title(self) -> str:
         return self.path.stem.rsplit(' ', 1)[0]
 

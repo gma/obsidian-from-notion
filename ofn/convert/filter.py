@@ -27,9 +27,14 @@ class PageWrapper:
         body: str | None = None,
     ) -> None:
         self._page = page
+        self._basename = page.basename
         self._title = title
         self._metadata = metadata
         self._body = body
+
+    @property
+    def basename(self) -> str:
+        return self._basename
 
     @property
     def title(self) -> str:
