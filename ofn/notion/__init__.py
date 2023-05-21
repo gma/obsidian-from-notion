@@ -3,6 +3,8 @@ import typing
 
 
 class PageReader(typing.Protocol):
+    """Implemented by types representing a Notion page"""
+
     path: pathlib.Path
 
     def __init__(self, path: pathlib.Path) -> None:
