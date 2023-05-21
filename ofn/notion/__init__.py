@@ -2,6 +2,16 @@ import pathlib
 import typing
 
 
+class ExportedFile(typing.Protocol):
+    """Implemented by types representing a file in the Notion export"""
+
+    path: pathlib.Path
+
+    @property
+    def basename(self) -> str:
+        ...
+
+
 class PageReader(typing.Protocol):
     """Implemented by types representing a Notion page"""
 
@@ -28,5 +38,6 @@ class PageReader(typing.Protocol):
 
 
 from .database import *
+from .media import *
 from .page import *
 from .export import *

@@ -23,6 +23,10 @@ db2_csv = dir_for(page_md) / 'Database 2 b1ac5bfe257f4987ad375533e669863e.csv'
 db2_row1_md = dir_for(db2_csv) / 'Record 1 946a3b487e9a43219b9bf3b65d37bc43.md'
 db2_row2_md = dir_for(db2_csv) / 'Record 2 9adeebb79f0c465192fe2cb027f754dd.md'
 db2_row3_md = dir_for(db2_csv) / 'Record 3 c00f3cbeac6840628121485bf9f5960b.md'
+hero_png = (
+    export_root
+    / 'Embeds c59246a5fa3a4f61ad61e2c5608a81ef/obsidian-hero-section.png'
+)
 
 
 @pytest.fixture
@@ -83,6 +87,11 @@ def db2_row2() -> notion.Page:
 @pytest.fixture
 def db2_row3() -> notion.Page:
     return notion.Page(db2_row3_md)
+
+
+@pytest.fixture
+def png_image() -> notion.MediaFile:
+    return notion.MediaFile(hero_png)
 
 
 @pytest.fixture

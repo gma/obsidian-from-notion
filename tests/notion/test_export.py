@@ -3,36 +3,32 @@ from pathlib import Path
 from ..context import notion
 
 
-def test_iterate_over_pages_in_export(export: notion.Export) -> None:
-    page = next(export.pages())
+def test_returns_page_for_markdown_file(export: notion.Export) -> None:
+    page = next(p for p in export.files() if p.path.suffix == '.md')
 
-    assert isinstance(page, (notion.Page, notion.Database))
+    assert isinstance(page, notion.Page)
     assert page.path.exists()
 
 
-def test_iterates_over_pages_and_databases(export: notion.Export) -> None:
-    pages = export.pages()
-
-    assert set(page.path.suffix for page in pages) == {'.csv', '.md'}
-
-
-def test_returns_page_for_markdown_file(export: notion.Export) -> None:
-    page = next(p for p in export.pages() if p.path.suffix == '.md')
-
-    assert isinstance(page, notion.Page)
-
-
 def test_returns_database_for_csv_file(export: notion.Export) -> None:
-    database = next(db for db in export.pages() if db.path.suffix == '.csv')
+    database = next(db for db in export.files() if db.path.suffix == '.csv')
 
     assert isinstance(database, notion.Database)
+    assert database.path.exists()
+
+
+def test_returns_media_file_for_images(export: notion.Export) -> None:
+    image = next(img for img in export.files() if img.path.suffix == '.png')
+
+    assert isinstance(image, notion.MediaFile)
+    assert image.path.exists()
 
 
 class TestPaths:
     def test_path_to_gives_relative_path_to_reader(
         self, export: notion.Export
     ) -> None:
-        page = next(export.pages())
+        page = next(export.files())
 
         relative_path = export.relative_path(page)
 
