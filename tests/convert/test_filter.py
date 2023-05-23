@@ -1,3 +1,5 @@
+import pathlib
+
 import pytest
 
 from ..context import convert, notion
@@ -8,7 +10,8 @@ def filter_fixture(
 ) -> convert.Filter:
     paths = conversion.determine_filenames()
     root = conversion.export.path
-    return cls(paths, root)
+    prefix = pathlib.Path('Import')
+    return cls(paths, root, prefix)
 
 
 @pytest.fixture
@@ -156,3 +159,37 @@ class TestDateFilter:
 
         assert modified.metadata['Date']['from'] == '2023-04-06T12:00:00'
         assert modified.metadata['Date']['to'] == '2023-04-12T12:00:00'
+
+
+@pytest.fixture
+def db_filter(conversion: convert.Conversion) -> convert.Filter:
+    return filter_fixture(conversion, convert.DatabaseFilter)
+
+
+class TestDatabaseFilter:
+    def test_display_dataview_table(
+        self, db_filter: convert.DatabaseFilter, db2: notion.Database
+    ) -> None:
+        modified = db_filter(db2)
+
+        assert isinstance(modified.body, str)
+        assert '```dataview\n' in modified.body
+
+    def test_table_includes_columns_in_database(
+        self, db_filter: convert.DatabaseFilter, db2: notion.Database
+    ) -> None:
+        modified = db_filter(db2)
+
+        assert isinstance(modified.body, str)
+        assert '  in-other-db AS "In Other DB",' in modified.body
+
+    def test_from_clause_matches_folder_path(
+        self, db_filter: convert.DatabaseFilter, db2: notion.Database
+    ) -> None:
+        modified = db_filter(db2)
+        db_note_path = db_filter.paths[db2.path.relative_to(db_filter.root)]
+        db_folder = db_filter.prefix / db_note_path.with_suffix('')
+
+        assert isinstance(modified.body, str)
+        assert f'FROM "{db_folder}"' in modified.body
+        assert f'WHERE file.folder = "{db_folder}"' in modified.body

@@ -1,3 +1,4 @@
+import csv
 import dataclasses
 import datetime
 import re
@@ -9,7 +10,13 @@ from . import PathMap
 from .. import notion
 
 
-__all__ = ['DateTimeFilter', 'Filter', 'BodyLinkFilter', 'MetadataLinkFilter']
+__all__ = [
+    'DatabaseFilter',
+    'DateTimeFilter',
+    'Filter',
+    'BodyLinkFilter',
+    'MetadataLinkFilter',
+]
 
 
 @dataclasses.dataclass(init=False)
@@ -56,9 +63,10 @@ class PageWrapper:
 
 
 class Filter:
-    def __init__(self, paths: PathMap, root: Path) -> None:
+    def __init__(self, paths: PathMap, root: Path, prefix: Path) -> None:
         self.paths = paths
         self.root = root
+        self.prefix = prefix
 
     def __call__(self, page: notion.PageReader) -> notion.PageReader:
         return self._wrap(page)
@@ -173,3 +181,44 @@ class DateTimeFilter(Filter):
                     'to': self._try_as_date_or_time(to),
                 }
         return metadata
+
+
+class DatabaseFilter(Filter):
+    class Field:
+        def __init__(self, name: str) -> None:
+            self.name = name
+
+        @property
+        def sanitized_name(self) -> str:
+            return re.sub(r'[^a-z]+', '-', self.name.lower())
+
+        def __str__(self) -> str:
+            return f'{self.sanitized_name} AS "{self.name}"'
+
+    def __call__(self, page: notion.PageReader) -> notion.PageReader:
+        return self._wrap(page, body=self._convert(page))
+
+    def _column_headings(self, database: notion.PageReader) -> list[str]:
+        with database.path.open(encoding='utf-8-sig') as file:
+            reader = csv.reader(file)
+            columns = next(reader)
+        return columns[1:]
+
+    def _field_names(self, database: notion.PageReader) -> str:
+        columns = self._column_headings(database)
+        return ',\n  '.join(str(self.Field(col)) for col in columns)
+
+    def _folder_path(self, database: notion.PageReader) -> Path:
+        note_path = self.paths[database.path.relative_to(self.root)]
+        return self.prefix / note_path.with_suffix('')
+
+    def _convert(self, database: notion.PageReader) -> str:
+        fields = self._field_names(database)
+        db_folder = self._folder_path(database)
+        return f"""```dataview
+TABLE
+  {fields}
+FROM "{db_folder}"
+WHERE file.folder = "{db_folder}"
+```
+"""

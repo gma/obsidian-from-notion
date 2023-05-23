@@ -61,8 +61,7 @@ def test_import_database_directory(
 
     dir_path = vault.path / prefix / 'Database 1'
     assert dir_path.exists(), 'database directory not created'
-    file_path = dir_path.with_suffix('.md')
-    assert not file_path.exists(), "shouldn't create file for database"
+    assert dir_path.with_suffix('.md').exists(), 'database note not created'
 
 
 def test_import_database_record(
@@ -81,7 +80,7 @@ def test_rewrites_internal_links(
     conversion: convert.Conversion, page: notion.Page
 ) -> None:
     paths = conversion.determine_filenames()
-    note = conversion.note_from_page(page, paths)
+    note = conversion.note_from_page(page, paths, Path('Prefix'))
 
     assert note.body is not None
     assert '[[Page 2]]' in note.body

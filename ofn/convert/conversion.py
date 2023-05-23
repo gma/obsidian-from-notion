@@ -1,7 +1,9 @@
 from pathlib import Path
+from typing import Type
 
 from .. import notion, obsidian
 from . import BodyLinkFilter
+from . import DatabaseFilter
 from . import DateTimeFilter
 from . import MetadataLinkFilter
 from . import PathMap
@@ -11,11 +13,14 @@ __all__ = ['Conversion']
 
 
 class Conversion:
-    filters = (
-        BodyLinkFilter,
-        DateTimeFilter,
-        MetadataLinkFilter,
-    )
+    filters: dict[Type[notion.PageReader], tuple] = {
+        notion.Database: (DatabaseFilter,),
+        notion.Page: (
+            BodyLinkFilter,
+            DateTimeFilter,
+            MetadataLinkFilter,
+        ),
+    }
 
     def __init__(self, export: notion.Export, vault: obsidian.Vault) -> None:
         self.export = export
@@ -35,16 +40,16 @@ class Conversion:
             reader = self.export.file_reader(self.export.path / export_path)
             file: obsidian.File
             if isinstance(reader, (notion.Page, notion.Database)):
-                file = self.note_from_page(reader, paths)
+                file = self.note_from_page(reader, paths, prefix)
             else:
                 file = obsidian.Attachment(reader.path)
             self.vault.add_file(file, prefix / vault_path)
 
     def note_from_page(
-        self, page: notion.PageReader, paths: PathMap
+        self, page: notion.PageReader, paths: PathMap, prefix: Path
     ) -> obsidian.Note:
-        for cls in self.filters:
-            filter = cls(paths, self.export.path)
+        for cls in self.filters[page.__class__]:
+            filter = cls(paths, self.export.path, prefix)
             page = filter(page)
         return obsidian.Note(page.title, page.metadata, page.body)
 

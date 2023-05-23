@@ -15,13 +15,9 @@ class Note:
     metadata: dict
     body: str | None
 
-    @property
-    def is_exported_database(self) -> bool:
-        return self.body is None
-
     def save(self, path: pathlib.Path) -> None:
         os.makedirs(path.parent, exist_ok=True)
-        if not self.is_exported_database:
+        if self._has_content():
             with open(path, 'w') as f:
                 f.write(str(self))
 
@@ -32,6 +28,9 @@ class Note:
         if self.body is not None:
             sections.append(self.body)
         return '\n\n'.join(sections)
+
+    def _has_content(self) -> bool:
+        return self.body is not None
 
     def _front_matter(self) -> str:
         separator = '---'
