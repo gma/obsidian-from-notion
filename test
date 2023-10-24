@@ -2,6 +2,5 @@
 
 set -e
 
-blue --check .
-mypy .
+make check
 pytest -v "$@"
