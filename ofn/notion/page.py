@@ -35,22 +35,23 @@ class Page:
 
     @functools.lru_cache(maxsize=1024)
     def _load(self) -> tuple[dict, str]:
-        with self.path.open() as f:
+        with self.path.open('b') as f:
             self._skip_heading(f)
             metadata = self._read_metadata(f) if self._in_database() else {}
             body = f.read()
         return (metadata, body)
 
-    def _skip_heading(self, file: io.TextIOBase) -> None:
+    def _skip_heading(self, file: io.IO) -> None:
         file.readline()
         file.readline()
 
-    def _read_metadata(self, file: io.TextIOBase) -> dict:
+    def _read_metadata(self, file: io.RawIOBase) -> dict:
         metadata: dict = {}
         while True:
             line = file.readline()
             try:
                 key, value = line.rstrip().split(': ', 1)
+                value = value.decode('unicode_escape')
             except ValueError:
                 break
             else:

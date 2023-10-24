@@ -131,6 +131,12 @@ class MetadataLinkFilter(LinkFilter):
     def _field_as_links(self, page_path: Path, field_value: str) -> list:
         if not hasattr(field_value, 'split'):
             raise InvalidLink
+        paths = [
+            self._target_path(page_path, value)
+            for value in field_value.split(', ')
+        ]
+        if not any(path in self.paths for path in paths):
+            raise InvalidLink
         return [
             self._rewrite_link(self._target_path(page_path, value))
             for value in field_value.split(', ')
