@@ -8,8 +8,7 @@ class ExportedFile(typing.Protocol):
     path: pathlib.Path
 
     @property
-    def basename(self) -> str:
-        ...
+    def basename(self) -> str: ...
 
 
 class PageReader(typing.Protocol):
@@ -17,24 +16,19 @@ class PageReader(typing.Protocol):
 
     path: pathlib.Path
 
-    def __init__(self, path: pathlib.Path) -> None:
-        ...
+    def __init__(self, path: pathlib.Path) -> None: ...
 
     @property
-    def basename(self) -> str:
-        ...
+    def basename(self) -> str: ...
 
     @property
-    def title(self) -> str:
-        ...
+    def title(self) -> str: ...
 
     @property
-    def metadata(self) -> dict:
-        ...
+    def metadata(self) -> dict: ...
 
     @property
-    def body(self) -> str | None:
-        ...
+    def body(self) -> str | None: ...
 
 
 from .database import *

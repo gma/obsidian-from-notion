@@ -4,23 +4,21 @@
 #
 #    pip-compile dev-requirements.in
 #
-attrs==22.2.0
-    # via pytest
 iniconfig==2.0.0
     # via pytest
-mypy==1.2.0
+mypy==1.9.0
     # via -r dev-requirements.in
 mypy-extensions==1.0.0
     # via mypy
-packaging==23.0
+packaging==24.0
     # via pytest
-pluggy==1.0.0
+pluggy==1.4.0
     # via pytest
-pytest==7.2.2
+pytest==8.1.1
     # via -r dev-requirements.in
-ruff==0.2.2
+ruff==0.3.4
     # via -r dev-requirements.in
-types-pyyaml==6.0.12.9
+types-pyyaml==6.0.12.20240311
     # via -r dev-requirements.in
-typing-extensions==4.5.0
+typing-extensions==4.10.0
     # via mypy
