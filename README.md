@@ -30,7 +30,7 @@ Now we can use it to install the required packages:
 pip-sync requirements.txt dev-requirements.txt
 ```
 
-We're using the following tools: [flake8] (a linter); [blue] (a code formatter); [mypy] (the type checker); and [pytest] (the test runner).
+We're using the following tools: [ruff] (a linter and code formatter); [mypy] (the type checker); and [pytest] (the test runner).
 
 They're run in sequence by the test script:
 
@@ -38,7 +38,6 @@ They're run in sequence by the test script:
 ./test
 ```
 
-[flake8]: https://flake8.pycqa.org/
-[blue]: https://pypi.org/project/blue/
+[ruff]: https://astral.sh/ruff
 [mypy]: https://mypy-lang.org/
 [pytest]: https://pytest.org/
