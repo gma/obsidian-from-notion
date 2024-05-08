@@ -3,7 +3,7 @@ check: lint format types
 
 .PHONY: lint
 lint:
-	ruff check --show-source .
+	ruff check --output-format=full .
 
 .PHONY: format
 format:
