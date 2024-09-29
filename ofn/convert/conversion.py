@@ -58,7 +58,8 @@ class Conversion:
         return self.vault.unique_filename(path)
 
     def _dir_in_vault(self, file: notion.ExportedFile, paths: PathMap) -> Path:
-        parent_path = self.export.relpath_of_parent_file(file)
-        if parent_path in paths:
-            return paths[parent_path].with_suffix('')
-        return Path('.')
+        parent_file = self.export.relpath_of_parent_file(file)
+        try:
+            return paths[parent_file].with_suffix('')
+        except KeyError:
+            return Path('.')
