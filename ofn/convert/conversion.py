@@ -29,9 +29,9 @@ class Conversion:
     def determine_filenames(self) -> PathMap:
         self.vault.find_existing_filenames()
         paths: PathMap = PathMap()
-        for page in self.export.files():
-            export_path = self.export.relative_path(page)
-            paths[export_path] = self._vault_path(page, paths)
+        for file in self.export.files():
+            export_path = self.export.relative_path(file)
+            paths[export_path] = self._vault_path(file, paths)
         return paths
 
     def migrate_from_notion(self, prefix: Path) -> None:
