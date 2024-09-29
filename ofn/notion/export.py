@@ -34,7 +34,7 @@ class Export:
         """Return path of page relative to export directory"""
         return file.path.relative_to(self.path)
 
-    def relative_path_of_parent(self, file: ExportedFile) -> Path:
+    def relpath_of_parent_file(self, file: ExportedFile) -> Path:
         """Return path of page's parent relative to root of export"""
         parent_dir = file.path.parent
         if parent_dir == self.path:
